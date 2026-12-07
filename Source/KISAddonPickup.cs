@@ -544,7 +544,10 @@ sealed class KISAddonPickup : MonoBehaviour {
       if (KIS_Shared.IsKeyDown(grabKey)) {
         EnableGrabMode();
       }
-      if (KIS_Shared.IsKeyUp(grabKey)) {
+      // The key release is not seen while the game's UI lock is set (e.g. the key is released over
+      // a part menu). Check the key state as well, or the grab mode stays on with no key held.
+      if (KIS_Shared.IsKeyUp(grabKey)
+          || cursorMode == CursorMode.Grab && !Input.GetKey(grabKey.ToLower())) {
         DisableGrabMode();
       }
 

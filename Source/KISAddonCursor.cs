@@ -98,6 +98,12 @@ sealed class KISAddonCursor : MonoBehaviour {
   void Update() {
     if (partDetectionActive) {
       Part part = Mouse.HoveredPart;
+      // In flight, a hovered part without a flight ID is not a part of any vessel. The stock
+      // inventory UI shows such parts as the item models in its slots. Grabbing one of them stored
+      // a copy of the item in the KIS inventory, while the stock inventory kept the original.
+      if (part != null && HighLogic.LoadedSceneIsFlight && (part.flightID == 0 || part.vessel == null)) {
+        part = null;
+      }
 
       if (part != hoveredPart) {
         // OnMouseExit
